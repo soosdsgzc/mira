@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="34" viewBox="0 0 520 34" role="img" aria-label="React 19 · Vite 8 · FastAPI · Tauri 2 · 1842 tests">
+<g font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="white">
+<rect x="0" width="99" height="34" rx="8" fill="#223b63"/><text x="49.5" y="22.5">React 19</text>
+<rect x="106" width="81" height="34" rx="8" fill="#3756ae"/><text x="146.5" y="22.5">Vite 8</text>
+<rect x="194" width="99" height="34" rx="8" fill="#10736e"/><text x="243.5" y="22.5">FastAPI</text>
+<rect x="300" width="94" height="34" rx="8" fill="#315e82"/><text x="347.0" y="22.5">Tauri 2</text>
+<rect x="401" width="119" height="34" rx="8" fill="#175e50"/><text x="460.5" y="22.5">1842 tests</text>
+</g></svg>

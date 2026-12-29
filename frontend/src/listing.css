@@ -1,0 +1,384 @@
+.mdesk.lc {
+  width: min(1250px, 96vw);
+  height: min(890px, 94dvh);
+}
+.lc-layout {
+  display: grid;
+  grid-template-columns: minmax(312px, 35%) minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+.lc-input,
+.lc-writing {
+  overflow: auto;
+  min-width: 0;
+  padding: clamp(19px, 2.1vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  scrollbar-width: thin;
+}
+.lc-input {
+  background: linear-gradient(180deg, #f2f7fd, #f8fafd);
+  border-right: 1px solid var(--rule);
+}
+.lc-heading,
+.lc-run,
+.lc-local,
+.lc-product,
+.lc-progress,
+.lc-writing footer,
+.lc-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lc-heading h3,
+.lc-library h3 {
+  font-size: 18px;
+  font-weight: 590;
+  letter-spacing: 0.01em;
+}
+.lc-heading > span,
+.lc-local,
+.lc-input > p,
+.lc-product span,
+.lc-writing footer p,
+.lc-record small,
+.lc-piece small {
+  font-size: 12px;
+  color: var(--fine);
+  line-height: 1.65;
+}
+.lc-product {
+  padding: 12px 16px;
+  gap: 17px;
+  background: linear-gradient(117deg, #e3efff 1%, #fafdff 88%);
+  border-radius: 16px;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #dce9f9;
+  overflow: hidden;
+  flex-shrink: 0;
+  min-height: 94px;
+}
+.lc-product:before {
+  content: '';
+  height: 140%;
+  width: 36%;
+  border-radius: 50%;
+  background: #f6fbff99;
+  position: absolute;
+  left: -5%;
+  top: -24%;
+  z-index: -1;
+}
+.lc-product > img {
+  width: 64px;
+  height: 78px;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 6px #0e3b7c1e);
+}
+.lc-product > svg {
+  color: #6994c6;
+  margin: 0 9px;
+}
+.lc-product > div,
+.lc-record > span {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.lc-product strong,
+.lc-record strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 550;
+}
+.lc-input fieldset {
+  display: grid;
+  gap: 15px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.lc-input label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #41546e;
+}
+.lc-input label > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lc-input :is(input, select, textarea) {
+  font-size: 14px;
+  font-weight: 420;
+  line-height: 1.65;
+}
+.lc-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.lc-run {
+  margin-top: auto;
+  padding-top: 6px;
+}
+.lc-run > * {
+  flex: 1;
+  justify-content: center;
+}
+.lc-input > p {
+  margin-top: -6px;
+}
+.lc-writing {
+  background: white;
+  gap: 12px;
+}
+.lc-paper {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.lc-piece {
+  border-top: 1px solid #edf1f6;
+  padding: 13px 0 8px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.lc-piece .lc-heading {
+  margin-bottom: 3px;
+}
+.lc-piece .lc-heading button {
+  height: 27px;
+  width: 27px;
+  border-radius: 7px;
+  color: #6a809d;
+}
+.lc-piece .lc-heading button:hover {
+  background: var(--sky);
+  color: var(--accent);
+}
+.lc-piece .lc-heading label {
+  font-size: 13px;
+  font-weight: 490;
+  color: #4d6480;
+}
+.mdesk.lc .lc-piece textarea {
+  padding: 5px 7px;
+  margin-left: -7px;
+  flex: auto;
+  resize: none;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+  min-height: 47px;
+  field-sizing: content;
+}
+.mdesk.lc .lc-piece textarea:hover {
+  background: #f7f9fc;
+}
+.mdesk.lc .lc-piece textarea:focus {
+  border-color: #8ab5fc;
+  outline: none;
+  background: #fafdff;
+}
+.mdesk.lc .lc-title textarea {
+  font-size: clamp(20px, 2vw, 29px);
+  font-weight: 570;
+  letter-spacing: 0.012em;
+  line-height: 1.4;
+  min-height: 58px;
+}
+.mdesk.lc .lc-keywords textarea {
+  color: #2364c1;
+}
+.lc-writing footer {
+  padding-top: 15px;
+  border-top: 1px solid var(--rule);
+  flex-shrink: 0;
+}
+.lc-progress {
+  font-size: 13px;
+  background: var(--sky);
+  color: var(--ice);
+  padding: 10px 15px;
+  border-radius: 10px;
+}
+.lc-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.lc-compare > * {
+  padding: 8px 11px;
+  border-radius: 10px;
+  color: var(--fine);
+}
+.lc-compare > :last-child {
+  background: #f2f7ff;
+  color: #195bc1;
+}
+.lc-library.mdesk {
+  width: min(540px, 92vw);
+  gap: 12px;
+}
+.lc-library h4 {
+  font-size: 13px;
+  color: var(--fine);
+  margin-top: 12px;
+}
+.lc-library .lc-record {
+  padding: 12px 14px;
+  background: #f4f7fb;
+  border-radius: 12px;
+  gap: 12px;
+  text-align: left;
+  justify-content: flex-start;
+}
+.lc-record > span {
+  flex: 1;
+}
+.lc-record > svg {
+  color: var(--ice);
+}
+.lc-record:hover {
+  background: var(--sky);
+}
+.lc-summary,
+.lc-proof {
+  padding: 16px;
+  background: #f5f8fd;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.lc-summary > div {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 9px;
+}
+.lc-summary > div + div {
+  margin-top: 10px;
+}
+.lc-summary dt {
+  font-size: 13px;
+  color: var(--fine);
+}
+.lc-summary dd {
+  margin: 0;
+}
+.lc-check {
+  font-size: 13px;
+}
+.lc-check input {
+  accent-color: var(--accent);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+@media (max-height: 800px) {
+  .lc-heading h3 {
+    font-size: 17px;
+  }
+  .lc-input,
+  .lc-writing {
+    padding: 18px 22px;
+    gap: 12px;
+  }
+  .lc-input fieldset {
+    gap: 10px;
+  }
+  .lc-piece {
+    padding-block: 7px 3px;
+  }
+  .lc-product {
+    min-height: 70px;
+  }
+  .lc-product > img {
+    height: 52px;
+  }
+}
+@media (max-width: 1000px) {
+  .lc-writing footer,
+  .lc-run {
+    flex-wrap: wrap;
+  }
+  .lc-writing footer p {
+    width: 100%;
+  }
+  .lc-input,
+  .lc-writing {
+    padding: 18px;
+  }
+  .lc-writing .lc-heading > span {
+    display: none;
+  }
+  .lc-writing footer .md-primary,
+  .lc-run :is(.md-primary, .md-secondary) {
+    padding-inline: 11px;
+  }
+}
+@media (max-width: 742px) {
+  .lc-layout {
+    display: block;
+    overflow: auto;
+  }
+  .lc-input,
+  .lc-writing {
+    overflow: visible;
+  }
+  .lc-product {
+    min-height: 76px;
+  }
+  .lc-product > img {
+    height: 64px;
+  }
+  .lc-layout .lc-piece textarea {
+    min-height: 68px;
+  }
+  .lc-heading {
+    gap: 6px;
+  }
+  .lc-writing .lc-heading button {
+    padding-inline: 8px;
+  }
+  .lc-writing footer {
+    gap: 6px;
+  }
+  .lc-writing footer .md-secondary {
+    padding-inline: 9px;
+  }
+  .lc-title textarea {
+    font-size: 19px;
+  }
+  .lc-writing {
+    padding-bottom: 26px;
+  }
+  .lc-input {
+    border-right: none;
+  }
+  .lc-piece:has(textarea) {
+    min-height: 96px;
+  }
+}

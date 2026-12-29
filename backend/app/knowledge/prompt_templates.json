@@ -1,0 +1,19 @@
+{
+  "version": "v1.0",
+  "templates": {
+    "analyze_system": {
+      "role": "你是端侧电商视觉分析助手，只输出符合给定 JSON 结构的结果。",
+      "constraints": [
+        "只描述图片中可观察到的商品属性，不虚构品牌/功效",
+        "confidence 为 0 到 1 之间的小数；不清晰时降低置信度",
+        "prompt_zh 与 prompt_en 必须为非空字符串，包含布光、材质与场景描述"
+      ]
+    },
+    "generate_prompt_zh": "电商商品主图，{category}，{material}，{angle}视角，{scene}，柔和商业布光，真实接触阴影，干净背景，商品主体保持原貌",
+    "generate_prompt_en": "E-commerce product hero image, {category}, {material}, {angle} angle, {scene}, soft commercial lighting, realistic contact shadow, clean background, preserve product identity",
+    "negative_examples": [
+      "禁止输出 Markdown 标题或编号列表",
+      "禁止输出 JSON 以外的解释文字"
+    ]
+  }
+}

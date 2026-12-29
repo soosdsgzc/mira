@@ -1,0 +1,319 @@
+.mdesk {
+  --ice: #215fb5;
+  --accent: #266aeb;
+  --fine: #687b94;
+  --rule: #e3eaf3;
+  --ink: #15253d;
+  --sky: #eff5ff;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  color: var(--ink);
+  font:
+    400 14px/1.5 'Mira UI',
+    -apple-system,
+    'PingFang SC',
+    sans-serif;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  width: min(1520px, calc(100vw - 56px));
+  height: min(992px, calc(100dvh - 52px));
+  max-height: none;
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #fff;
+  background: #f5f8fc;
+  border-radius: 25px;
+  box-shadow:
+    0 30px 100px #192e4b30,
+    0 4px 18px #29466812;
+  isolation: isolate;
+}
+.mdesk[open] {
+  display: flex;
+  flex-direction: column;
+}
+.mdesk::backdrop {
+  background: #20344f38;
+  backdrop-filter: blur(9px) saturate(0.82);
+}
+.mdesk .md-line,
+.md-header,
+.md-saved,
+.md-wait,
+.md-feedback {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.mdesk button {
+  font-weight: 475;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-shrink: 0;
+  transition:
+    background-color 0.14s,
+    color 0.14s,
+    box-shadow 0.14s,
+    transform 0.14s var(--ease);
+}
+.mdesk button:focus-visible,
+.mdesk summary:focus-visible {
+  outline: 2px solid #437ad3;
+  outline-offset: 2px;
+}
+.mdesk :is(.md-primary, .md-secondary, .md-soft, .md-icon, .md-tertiary) {
+  border-radius: 11px;
+  padding: 0 15px;
+  min-height: 38px;
+  font-size: 13px;
+}
+.mdesk .md-primary {
+  background: linear-gradient(166deg, #337dfa 0%, #2363e6 90%);
+  color: white;
+  min-height: 42px;
+  padding-inline: 18px;
+  box-shadow:
+    0 3px 7px #1351c524,
+    inset 0 1px #fff3,
+    inset 0 0 0 1px #174fc413;
+}
+.mdesk .md-secondary,
+.mdesk .md-icon {
+  background: #fff;
+  border: 1px solid #dfe6f0;
+  color: #2b3e57;
+  box-shadow: 0 2px 4px #283d6605;
+}
+.mdesk .md-icon {
+  padding: 0;
+  min-height: 35px;
+  width: 35px;
+  aspect-ratio: 1;
+}
+.mdesk .md-soft {
+  background: #eaf2ff;
+  color: #195cca;
+  min-height: 33px;
+  padding-inline: 12px;
+}
+.mdesk .md-tertiary {
+  color: var(--ice);
+  padding-inline: 8px;
+}
+.mdesk
+  :is(
+    input:not([type='range'], [type='checkbox'], [type='color'], [type='file']),
+    textarea,
+    select
+  ) {
+  min-width: 0;
+  width: 100%;
+  padding: 9px 11px;
+  resize: vertical;
+  border: 1px solid #dfe6f0;
+  border-radius: 10px;
+  background: #fbfcfe;
+  font-size: 14px;
+  line-height: 1.55;
+  transition:
+    background-color 0.16s,
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+.mdesk :is(input:not([type='range'], [type='checkbox'], [type='color']), textarea, select):focus {
+  outline: 0;
+  background: white;
+  border-color: #70a3ff;
+  box-shadow: 0 0 0 3px #4791ff14;
+}
+.mdesk :is(input, textarea)::placeholder {
+  color: #8796ab;
+  font-weight: 360;
+  font-size: 13px;
+}
+.mdesk :is(input[type='range'], input[type='checkbox']) {
+  accent-color: var(--accent);
+}
+.mdesk h2 {
+  font-weight: 540;
+  letter-spacing: 0.01em;
+  font-size: 19px;
+}
+.mdesk h3 {
+  font-weight: 515;
+  font-size: 14px;
+}
+.mdesk p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--fine);
+  margin: 0;
+}
+.mdesk svg {
+  flex: none;
+  stroke-width: 1.7;
+}
+.md-header {
+  height: 66px;
+  flex: none;
+  border-bottom: 1px solid var(--rule);
+  background: white;
+  padding: 0 24px;
+  gap: 14px;
+}
+.md-header h2 {
+  font-size: 17px;
+  white-space: nowrap;
+}
+.md-header i {
+  height: 17px;
+  flex: none;
+  width: 1px;
+  background: #dfe6ef;
+}
+.md-header .wordmark {
+  font-size: 17px;
+}
+.md-header .md-wordmark {
+  display: flex;
+  margin-left: 4px;
+}
+.md-saved,
+.md-quiet {
+  color: var(--fine);
+  font-size: 12px;
+}
+.md-blank {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 230px;
+}
+.md-drop {
+  position: absolute;
+  inset: 6px;
+  z-index: 20;
+  background: #f3f8fff2;
+  border: 1px dashed #477ec6;
+  border-radius: 19px;
+  color: var(--ice);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-size: 17px;
+}
+.md-feedback,
+.md-wait {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 84px;
+  padding: 12px 16px;
+  background: #193760f2;
+  color: white;
+  box-shadow: 0 7px 35px #23395c22;
+  border-radius: 13px;
+  font-size: 13px;
+  max-width: 90%;
+  width: max-content;
+  overflow-wrap: anywhere;
+}
+.md-feedback.bad {
+  background: #913c36;
+}
+.md-feedback button {
+  padding: 3px;
+}
+.md-wait {
+  pointer-events: none;
+}
+.mdesk.md-small {
+  width: min(438px, calc(100vw - 36px));
+  height: fit-content;
+  max-height: 90dvh;
+  overflow: auto;
+  background: white;
+  gap: 16px;
+  padding: 26px;
+  border-radius: 20px;
+}
+.md-small > svg {
+  color: var(--accent);
+}
+.md-small .md-line {
+  margin-top: 8px;
+}
+.mdesk.md-small::backdrop {
+  backdrop-filter: blur(4px);
+  background: #142e522e;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mdesk :is(.md-icon, .md-tertiary, .md-secondary):hover:not(:disabled) {
+    background: #f0f6ff;
+    color: #1f64c9;
+    border-color: #cddff5;
+  }
+  .mdesk .md-primary:hover:not(:disabled) {
+    box-shadow: 0 6px 14px #2160d52e;
+    transform: translateY(-1px);
+  }
+  .mdesk .md-soft:hover:not(:disabled) {
+    background: #dceaff;
+  }
+  .mdesk button:not(:disabled):active {
+    transform: scale(0.975);
+  }
+}
+@media (max-width: 1100px), (max-height: 760px) {
+  .mdesk:not(.md-small) {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+    border: 0;
+  }
+  .md-header {
+    height: 56px;
+    padding-inline: 17px;
+  }
+}
+@media (max-width: 680px) {
+  .md-header {
+    height: 54px;
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .md-header .md-wordmark,
+  .md-header i,
+  .md-header .md-saved {
+    display: none;
+  }
+  .md-header h2 {
+    font-size: 16px;
+  }
+  .md-header .md-secondary {
+    font-size: 12px;
+    padding-inline: 9px;
+    min-height: 34px;
+  }
+  .md-feedback,
+  .md-wait {
+    bottom: 106px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mdesk * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.mdesk .md-primary:hover:not(:disabled) {
+  color: white;
+}

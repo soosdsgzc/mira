@@ -1,0 +1,1106 @@
+/* 映造 MIRA 0.4.3 · 本机用原图修复 */
+.repair-grid {
+  display: grid;
+  grid-template-columns: minmax(11rem, 0.9fr) minmax(0, 2.1fr) minmax(17rem, 1.05fr);
+  gap: 1rem;
+  align-items: stretch;
+  height: min(74dvh, 52rem);
+  max-height: calc(94dvh - 6.8rem);
+  min-height: 0;
+}
+.repair-panel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+  border-radius: 1.25rem;
+  padding: 0.95rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.repair-reference,
+.repair-options {
+  background: #fff;
+}
+.repair-target-panel {
+  padding-inline: 0.55rem;
+  align-items: stretch;
+}
+.repair-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.7rem;
+}
+.repair-head h3 {
+  font-size: 0.98rem;
+  font-weight: 580;
+  margin: 0;
+}
+.repair-badge {
+  margin-left: auto;
+  font-size: 0.72rem;
+  line-height: 1;
+  padding: 0.25rem 0.48rem;
+  border-radius: 0.4rem;
+  color: #4a5b70;
+  background: #edf1f6;
+}
+.repair-badge.blue {
+  color: var(--ice);
+  background: var(--tint);
+}
+.repair-select {
+  display: grid;
+  gap: 0.22rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.repair-select select,
+.repair-entry select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--field);
+  border-radius: 0.55rem;
+  padding: 0.38rem 0.5rem;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+.repair-ref-actions {
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.repair-ref-actions small {
+  flex: 1;
+  min-width: 5rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.repair-ref-view {
+  position: relative;
+  width: min(100%, calc(min(37dvh, 25rem) * var(--rar, 1)));
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  border: 1px solid var(--line);
+  background: #eef2f7;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+}
+.repair-viewport {
+  position: relative;
+  width: min(100%, calc(min(58dvh, 40rem) * var(--ar, 1)));
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 0.95rem;
+  border: 1px solid var(--line);
+  background: #eef2f7;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+}
+.repair-zoom {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.18s ease-out;
+}
+.repair-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+.repair-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.3rem;
+  padding: 0.8rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.repair-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1.6px dashed var(--blue);
+  background: #2267d417;
+  pointer-events: none;
+}
+.repair-box > span {
+  position: absolute;
+  left: -1px;
+  bottom: calc(100% + 3px);
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.12rem 0.42rem;
+  border-radius: 0.35rem;
+  background: #17365bde;
+  color: #fff;
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+.repair-box.target.drawing,
+.repair-box.source.drawing {
+  border-style: dotted;
+  background: #2267d428;
+}
+.repair-box.source {
+  border-color: var(--ice);
+  background: #155fbe18;
+}
+.repair-box.source.effective {
+  border-style: dotted;
+  border-color: #5c8fd6;
+  background: transparent;
+}
+.repair-tag {
+  position: absolute;
+  top: 0.5rem;
+  z-index: 3;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.45rem;
+  background: #0e2034d6;
+  color: #fff;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.repair-tag.left {
+  left: 0.5rem;
+}
+.repair-tag.right {
+  right: 0.5rem;
+}
+.repair-busy {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: #ffffffb8;
+  color: var(--ice);
+  font-size: 0.86rem;
+  font-weight: 550;
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+.repair-compare {
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  justify-content: center;
+}
+.repair-split {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  flex: 1 1 9rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.repair-split input {
+  flex: 1;
+  min-width: 52px;
+  accent-color: var(--blue);
+}
+.repair-hint {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.dialog .repair-note,
+.repair-note {
+  margin: 0;
+  padding: 0.42rem 0.55rem;
+  border-radius: 0.55rem;
+  background: #f1f6fd;
+  color: #3c5673;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.dialog .repair-error,
+.repair-error {
+  margin: 0;
+  padding: 0.45rem 0.58rem;
+  border-radius: 0.55rem;
+  background: #fff2ee;
+  color: #a63b25;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.dialog .repair-ok,
+.repair-ok {
+  margin: 0;
+  padding: 0.42rem 0.55rem;
+  border-radius: 0.55rem;
+  background: #edf8f2;
+  color: #1f6a49;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.repair-notes {
+  margin: 0;
+  padding: 0 0 0 1rem;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #4a5d72;
+}
+.repair-notes li + li {
+  margin-top: 0.16rem;
+}
+.repair-sliders {
+  display: grid;
+  gap: 0.42rem;
+}
+.repair-sliders label,
+.repair-slider {
+  display: grid;
+  grid-template-columns: 4.3rem minmax(0, 1fr) 3.2rem;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: #42546a;
+}
+.repair-sliders input[type='range'],
+.repair-slider input[type='range'] {
+  min-width: 0;
+  width: 100%;
+  accent-color: var(--blue);
+}
+.repair-sliders output,
+.repair-slider output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  font-size: 0.76rem;
+}
+.repair-title h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 590;
+}
+.repair-title small {
+  display: block;
+  margin-top: 0.16rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.repair-summary {
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.52rem 0.58rem;
+  border-radius: 0.65rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+}
+.repair-summary > div {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-width: 0;
+  font-size: 0.78rem;
+}
+.repair-summary span {
+  flex: 0 0 3.9rem;
+  color: var(--muted);
+}
+.repair-summary b {
+  font-weight: 540;
+  min-width: 0;
+}
+.repair-options section {
+  display: grid;
+  gap: 0.42rem;
+}
+.repair-options h4 {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 580;
+  color: #35485f;
+  letter-spacing: 0.02em;
+}
+.repair-zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+.repair-target-row {
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.repair-check {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.repair-check input {
+  accent-color: var(--blue);
+}
+.repair-options .btn.bevel,
+.repair-options .btn {
+  height: 2.15rem;
+  font-size: 0.82rem;
+}
+.repair-actions {
+  position: sticky;
+  bottom: -0.95rem;
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.55rem 0 0.95rem;
+  margin-top: auto;
+  background: #fff;
+  z-index: 2;
+}
+.repair-actions .btn {
+  flex: 1;
+  height: 2.5rem;
+  font-size: 0.9rem;
+}
+.repair-actions .btn.primary {
+  flex: 1.5;
+}
+.repair-demo {
+  display: grid;
+  gap: 0.55rem;
+  justify-items: start;
+  color: #3f5670;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+.repair-demo p {
+  margin: 0;
+  font-size: 0.84rem;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 商品图还原入口 */
+.mdesk.repair-entry-dialog {
+  width: min(1020px, calc(100vw - 32px));
+  height: auto;
+  max-height: calc(100dvh - 32px);
+}
+.repair-entry {
+  padding: 0 1.5rem 1.2rem;
+  display: grid;
+  gap: 1rem;
+  overflow: auto;
+}
+.repair-entry-intro {
+  display: grid;
+  gap: 0.45rem;
+}
+.repair-entry-intro h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 1.05rem;
+}
+.repair-entry-intro p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #52677f;
+  line-height: 1.65;
+}
+.repair-entry-intro small {
+  font-size: 0.78rem;
+  color: #687b94;
+}
+.repair-entry-slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.repair-entry-slot {
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  padding: 0.85rem;
+  border: 1px solid #dfe7f1;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 2px 8px #213d5b08;
+}
+.repair-entry-slot header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.repair-entry-slot header strong {
+  font-size: 0.9rem;
+}
+.repair-entry-slot header small {
+  font-size: 0.74rem;
+  color: #687b94;
+}
+.repair-entry-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(170px, 27dvh, 250px);
+  border-radius: 0.8rem;
+  background: #f1f5fa;
+  overflow: hidden;
+  border: 1px dashed #cfdbe9;
+}
+.repair-entry-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.repair-entry-preview span {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  color: #7a8ca3;
+  font-size: 0.82rem;
+}
+.repair-entry-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.repair-entry-actions .repair-error,
+.repair-entry-actions .repair-ok {
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+@media (max-width: 1180px) {
+  .repair-grid {
+    grid-template-columns: minmax(10rem, 0.85fr) minmax(0, 1.75fr);
+    height: auto;
+    max-height: none;
+  }
+  .repair-options {
+    grid-column: 1 / -1;
+    overflow: visible;
+  }
+  .repair-options .repair-actions {
+    position: static;
+    padding-bottom: 0.2rem;
+  }
+  .repair-reference,
+  .repair-target-panel {
+    max-height: 62dvh;
+  }
+  .repair-viewport {
+    width: min(100%, calc(min(46dvh, 30rem) * var(--ar, 1)));
+  }
+  .repair-ref-view {
+    width: min(100%, calc(min(30dvh, 20rem) * var(--rar, 1)));
+  }
+}
+@media (max-width: 760px) {
+  .repair-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+  .repair-panel {
+    max-height: none;
+    overflow: visible;
+    padding: 0.75rem;
+  }
+  .repair-viewport {
+    width: min(100%, calc(min(52dvh, 34rem) * var(--ar, 1)));
+  }
+  .repair-ref-view {
+    width: min(100%, calc(min(36dvh, 24rem) * var(--rar, 1)));
+  }
+  .repair-compare {
+    justify-content: flex-start;
+  }
+  .repair-split {
+    flex-basis: 100%;
+  }
+  .repair-entry-slots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .repair-entry {
+    padding: 0 0.85rem 1rem;
+  }
+  .repair-entry-preview {
+    height: 170px;
+  }
+  .repair-entry-actions .md-primary,
+  .repair-entry-actions .md-secondary {
+    flex: 1 1 8rem;
+  }
+}
+@media (max-width: 420px) {
+  .dialog.proof,
+  .dialog.scene {
+    padding-inline: 0.65rem;
+  }
+  .repair-reference,
+  .repair-options {
+    padding: 0.65rem;
+  }
+  .repair-actions {
+    flex-wrap: wrap;
+  }
+  .repair-sliders label,
+  .repair-slider {
+    grid-template-columns: 3.8rem minmax(0, 1fr) 2.9rem;
+  }
+}
+
+/* 第二轮成品化：精简说明、自定义滑杆、固定操作区、标签不随缩放变形 */
+.repair-grid {
+  grid-template-columns: minmax(10.5rem, 0.85fr) minmax(0, 2.2fr) minmax(17rem, 1.05fr);
+  gap: 0.85rem;
+  height: min(76dvh, 50rem);
+  max-height: calc(94dvh - 5.4rem);
+}
+.repair-panel {
+  gap: 0.5rem;
+  padding: 0.85rem;
+}
+.repair-reference {
+  overflow: auto;
+}
+.repair-target-panel {
+  padding-inline: 0.5rem;
+  overflow: hidden;
+}
+.repair-options {
+  overflow: hidden;
+}
+.repair-options-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-right: 0.12rem;
+  overscroll-behavior: contain;
+}
+.repair-options .repair-actions {
+  position: static;
+  margin-top: 0;
+  padding: 0.55rem 0 0;
+  bottom: auto;
+  background: #fff;
+  border-top: 1px solid #edf1f6;
+}
+.repair-actions .btn {
+  height: 2.42rem;
+}
+.repair-viewport {
+  width: min(100%, calc(min(56dvh, 38rem) * var(--ar, 1)));
+}
+.repair-ref-view {
+  width: min(100%, calc(min(34dvh, 24rem) * var(--rar, 1)));
+}
+.repair-head h3 {
+  font-size: 0.95rem;
+}
+.repair-title h3 {
+  font-size: 1rem;
+}
+.repair-title small {
+  margin-top: 0.1rem;
+}
+.repair-summary {
+  padding: 0.45rem 0.55rem;
+  gap: 0.2rem;
+}
+.repair-summary > div {
+  font-size: 0.76rem;
+}
+.repair-options section {
+  gap: 0.34rem;
+}
+.repair-options h4 {
+  font-size: 0.77rem;
+}
+.repair-hint {
+  font-size: 0.73rem;
+  line-height: 1.45;
+}
+.repair-sliders {
+  gap: 0.34rem;
+}
+.repair-sliders label,
+.repair-slider {
+  grid-template-columns: 4.1rem minmax(0, 1fr) 2.9rem;
+  gap: 0.42rem;
+  font-size: 0.76rem;
+}
+.repair-select select,
+.repair-entry select {
+  padding: 0.34rem 0.48rem;
+}
+.repair-compare {
+  gap: 0.34rem;
+  justify-content: center;
+  padding-top: 0.15rem;
+}
+.repair-compare .btn.compact {
+  height: 1.86rem;
+  padding: 0 0.5rem;
+  font-size: 0.78rem;
+  gap: 0.28rem;
+}
+.repair-split {
+  flex: 1 1 8.5rem;
+  font-size: 0.74rem;
+  gap: 0.32rem;
+}
+.repair-notes {
+  font-size: 0.73rem;
+  line-height: 1.45;
+  padding-left: 0.95rem;
+}
+.repair-box-label {
+  position: absolute;
+  z-index: 3;
+  max-width: 8.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.35rem;
+  background: #17365bde;
+  color: #fff;
+  font-size: 0.67rem;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.repair-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  z-index: 3;
+  border-left: 2px solid #fff;
+  box-shadow: 0 0 0 1px #155fbeaa;
+  pointer-events: none;
+}
+.repair-divider i {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ice);
+  font-style: normal;
+  font-size: 0.78rem;
+  line-height: 1;
+  box-shadow: 0 2px 8px #17365b38;
+  white-space: nowrap;
+}
+.repair-grid input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  min-width: 0;
+  width: 100%;
+  border-radius: 99px;
+  background: #e3ebf5;
+  outline: none;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: none;
+}
+.repair-grid input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  background: transparent;
+  border-radius: 99px;
+}
+.repair-grid input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.6px solid var(--blue);
+  box-shadow: 0 1px 4px #152b4a2e;
+}
+.repair-grid input[type='range']::-moz-range-track {
+  height: 4px;
+  background: transparent;
+  border-radius: 99px;
+}
+.repair-grid input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.6px solid var(--blue);
+  box-shadow: 0 1px 4px #152b4a2e;
+}
+.repair-grid input[type='range']:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.repair-grid input[type='range']:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+.proof-sticky {
+  position: sticky;
+  bottom: -0.9rem;
+  z-index: 3;
+  display: grid;
+  gap: 0.42rem;
+  margin-top: 0.15rem;
+  padding: 0.55rem 0 0.2rem;
+  background: linear-gradient(to bottom, #ffffffcc, #fff 22%);
+}
+.proof-sticky .btn {
+  width: 100%;
+}
+.mdesk.repair-entry-dialog {
+  width: min(1000px, calc(100vw - 32px));
+  height: auto;
+  max-height: calc(100dvh - 32px);
+}
+.repair-entry {
+  gap: 0.8rem;
+  padding: 0 1.4rem 1.1rem;
+}
+.repair-entry-intro p {
+  line-height: 1.55;
+}
+.repair-entry-preview {
+  height: clamp(130px, 21dvh, 200px);
+}
+.repair-entry-slot {
+  gap: 0.45rem;
+  padding: 0.75rem;
+}
+.repair-entry-slot header {
+  align-items: center;
+}
+.repair-entry-slot .slot-remove {
+  margin-left: auto;
+  width: 1.9rem;
+  height: 1.9rem;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0.55rem;
+  background: #fff;
+  border: 1px solid #dfe6f0;
+  color: #51657e;
+}
+.repair-entry-slot .slot-remove:hover:not(:disabled) {
+  color: #a63b25;
+  background: #fff3ef;
+}
+.repair-entry-slot.drag-over {
+  border-color: var(--blue);
+  background: #f2f8ff;
+  box-shadow: 0 0 0 1px var(--blue) inset;
+}
+@media (max-width: 1180px) {
+  .repair-grid {
+    grid-template-columns: minmax(10rem, 0.85fr) minmax(0, 1.75fr);
+    height: auto;
+    max-height: none;
+  }
+  .repair-options {
+    grid-column: 1 / -1;
+    overflow: visible;
+  }
+  .repair-options-scroll {
+    overflow: visible;
+  }
+  .repair-options .repair-actions {
+    position: sticky;
+    bottom: 0;
+    padding: 0.55rem 0 0.2rem;
+    z-index: 3;
+  }
+  .repair-reference,
+  .repair-target-panel {
+    max-height: 62dvh;
+  }
+  .repair-viewport {
+    width: min(100%, calc(min(44dvh, 28rem) * var(--ar, 1)));
+  }
+  .repair-ref-view {
+    width: min(100%, calc(min(28dvh, 19rem) * var(--rar, 1)));
+  }
+}
+@media (max-width: 760px) {
+  .repair-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .repair-panel {
+    max-height: none;
+    overflow: visible;
+    padding: 0.72rem;
+  }
+  .repair-options {
+    overflow: visible;
+  }
+  .repair-viewport {
+    width: min(100%, calc(min(48dvh, 30rem) * var(--ar, 1)));
+  }
+  .repair-ref-view {
+    width: min(100%, calc(min(34dvh, 22rem) * var(--rar, 1)));
+  }
+  .repair-compare {
+    justify-content: flex-start;
+  }
+  .repair-split {
+    flex-basis: 100%;
+  }
+  .proof-sticky {
+    bottom: 0;
+  }
+  .repair-entry-slots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .repair-entry {
+    padding: 0 0.85rem 1rem;
+  }
+  .repair-entry-preview {
+    height: 150px;
+  }
+  .repair-entry-actions .md-primary,
+  .repair-entry-actions .md-secondary {
+    flex: 1 1 8rem;
+  }
+  .repair-entry-slot .slot-remove {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+}
+
+/* 第三轮审查修复：分界线可拖、入口弹窗与图片尺寸、窄窗面板切换 */
+.repair-divider {
+  pointer-events: auto;
+  cursor: ew-resize;
+  width: 22px;
+  margin-left: -11px;
+  border-left: none;
+  box-shadow: none;
+  background: transparent;
+  z-index: 5;
+  touch-action: none;
+  outline: none;
+}
+.repair-divider::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #155fbeaa;
+}
+.repair-divider i {
+  left: 50%;
+  width: 1.9rem;
+  height: 1.9rem;
+  font-size: 0.86rem;
+  background: #fff;
+  color: var(--blue);
+  box-shadow: 0 2px 10px #17365b4a;
+}
+.repair-divider:hover i,
+.repair-divider:focus-visible i {
+  background: var(--blue);
+  color: #fff;
+}
+.repair-divider:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.repair-canvas-alert {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+  padding: 0.55rem 0.6rem;
+  border-radius: 0.65rem;
+  background: #fff2ee;
+  border: 1px solid #f0c9bc;
+  color: #9b351f;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+.dialog .repair-canvas-alert p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: inherit;
+}
+.repair-mobile-tabs {
+  display: none;
+}
+.mdesk.repair-entry-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(980px, calc(100vw - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+}
+.mdesk.repair-entry-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.repair-entry {
+  min-height: 0;
+  overflow: auto;
+}
+.repair-entry-preview {
+  position: relative;
+  overflow: hidden;
+  height: clamp(170px, 26dvh, 250px);
+}
+.repair-entry-preview img {
+  position: absolute;
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  max-width: calc(100% - 12px);
+  max-height: calc(100% - 12px);
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+.proof-missing {
+  display: grid;
+  place-content: center;
+  padding: 0.6rem;
+  min-height: 6.5rem;
+  border-radius: 0.8rem;
+  background: #f4f7fb;
+  border: 1px dashed #cfdbe9;
+  color: #586b82;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .repair-mobile-tabs {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: 0.3rem;
+    position: sticky;
+    top: 0;
+    z-index: 8;
+    padding: 0.1rem 0 0.35rem;
+    background: #f7f9fc;
+  }
+  .repair-mobile-tabs button {
+    flex: 1;
+    height: 2.25rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: #40546d;
+    font-size: 0.84rem;
+    font-weight: 540;
+  }
+  .repair-mobile-tabs button.on {
+    background: var(--tint);
+    border-color: #b7d4fb;
+    color: var(--ice);
+  }
+  .repair-grid[data-pane='reference'] .repair-target-panel,
+  .repair-grid[data-pane='reference'] .repair-options,
+  .repair-grid[data-pane='target'] .repair-reference,
+  .repair-grid[data-pane='target'] .repair-options,
+  .repair-grid[data-pane='options'] .repair-reference,
+  .repair-grid[data-pane='options'] .repair-target-panel {
+    display: none;
+  }
+  .repair-grid[data-pane='reference'] .repair-reference,
+  .repair-grid[data-pane='target'] .repair-target-panel,
+  .repair-grid[data-pane='options'] .repair-options {
+    display: flex;
+  }
+  .repair-options .repair-actions {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    padding-bottom: 0.25rem;
+  }
+}
+.repair-entry-intro h3 {
+  font-size: 1.2rem;
+}
+
+/* 第四轮：分界线百分比按可见视窗计算，图标由 flex 居中与线同心 */
+.repair-viewport .repair-divider {
+  width: 24px;
+  margin-left: -12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+}
+.repair-viewport .repair-divider::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: 0;
+  transform: translateX(-50%);
+  background: #fff;
+  box-shadow: 0 0 0 1px #155fbeaa;
+}
+.repair-viewport .repair-divider > i {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  flex: 0 0 auto;
+}

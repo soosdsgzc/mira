@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "note": "V1 本地模型清单（阶段 2-1 默认仅声明角色与档位量化建议；files 为空表示未配置权重，真实模型阶段 2-2 由用户提供权重与含 sha256 的文件清单）。",
+  "models": [
+    {
+      "id": "qwen2_5_vl_7b",
+      "display_name": "Qwen2.5-VL-7B-Instruct",
+      "role": "analyze_product_image",
+      "required": true,
+      "license": "Apache-2.0",
+      "tier_quantization": {
+        "entry": "GGUF Q4_K_M",
+        "standard": "GGUF Q4_K_M / MLX 4bit",
+        "flagship": "GGUF Q8_0 / MLX 8bit"
+      },
+      "files": []
+    },
+    {
+      "id": "qwen_image",
+      "display_name": "Qwen-Image + 编辑权重",
+      "role": "generate_product_image",
+      "required": true,
+      "license": "Apache-2.0",
+      "tier_quantization": {
+        "entry": "GGUF Q4_K_M",
+        "standard": "FP8 / GGUF Q8_0",
+        "flagship": "BF16"
+      },
+      "files": []
+    },
+    {
+      "id": "birefnet",
+      "display_name": "BiRefNet",
+      "role": "extract_product_mask",
+      "required": true,
+      "license": "待确认（D14）",
+      "tier_quantization": {
+        "entry": "FP16",
+        "standard": "FP16",
+        "flagship": "FP16"
+      },
+      "files": []
+    },
+    {
+      "id": "ic_light",
+      "display_name": "IC-Light",
+      "role": "relight_image",
+      "required": true,
+      "license": "待确认",
+      "tier_quantization": {
+        "entry": "FP16",
+        "standard": "FP16",
+        "flagship": "FP16"
+      },
+      "files": []
+    },
+    {
+      "id": "controlnet_depth_canny",
+      "display_name": "ControlNet (Depth/Canny)",
+      "role": "generate_product_image",
+      "required": true,
+      "license": "待确认",
+      "tier_quantization": {
+        "entry": "FP16",
+        "standard": "FP16",
+        "flagship": "FP16"
+      },
+      "files": []
+    },
+    {
+      "id": "real_esrgan",
+      "display_name": "Real-ESRGAN",
+      "role": "upscale_image",
+      "required": true,
+      "license": "待确认（D14）",
+      "tier_quantization": {
+        "entry": "FP16 + Tiled",
+        "standard": "FP16 + Tiled",
+        "flagship": "FP16"
+      },
+      "files": []
+    }
+  ]
+}

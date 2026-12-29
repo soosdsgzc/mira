@@ -1,0 +1,657 @@
+.print,
+.composed canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.composed {
+  background: #ecf0f5;
+  display: grid;
+  place-items: center;
+}
+.composed .print {
+  position: absolute;
+  inset: 0;
+}
+.dialog.editor-room {
+  width: 96vw;
+  max-width: 1620px;
+  height: 94dvh;
+  max-height: 94dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1.7rem 1.35rem;
+  background: var(--field);
+  border-radius: 2rem;
+  overflow: hidden;
+  --inset: 1.3rem;
+}
+.editor-room > header {
+  flex: none;
+  height: 5.45rem;
+  padding: 0;
+}
+.editor-room > header h2 {
+  font-size: 1.12rem;
+  font-weight: 480;
+  letter-spacing: 0.055em;
+  padding-left: 0.6rem;
+  line-height: 1.18;
+}
+.editor-room > header h2:before {
+  content: '';
+  display: inline-block;
+  height: 1em;
+  width: 3px;
+  border-radius: 5px;
+  vertical-align: -0.11em;
+  margin-right: 0.8rem;
+  background: var(--blue);
+}
+.edit-tabs {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 1.33rem;
+  background: #eef2f6;
+  border: 1px solid var(--line);
+  box-shadow: none;
+  border-radius: 1.06rem;
+  padding: 0.22rem;
+  gap: 0.12rem;
+}
+.edit-tabs .btn {
+  color: var(--muted);
+  min-width: 8.75rem;
+  height: 2.45rem;
+  border-radius: 0.85rem;
+  font-size: 0.94rem;
+}
+.edit-tabs .on {
+  color: var(--ice);
+  background: #fff;
+  box-shadow: 0 1px 3px #223b5e12;
+}
+.edit-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(298px, 24.5vw, 380px);
+  min-height: 0;
+  flex: 1;
+  gap: 1.45rem;
+}
+.tabletop {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  border-radius: 1.45rem;
+  border: 1px solid var(--line);
+  box-shadow: none;
+  overflow: hidden;
+  background: var(--canvas);
+}
+.topline {
+  width: 100%;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.98rem;
+  z-index: 2;
+  gap: 0.44rem;
+}
+.topline .truncate {
+  max-width: 48%;
+  padding-left: 0.36rem;
+}
+.topline small {
+  margin-left: 0.55rem;
+  font-size: 0.83rem;
+}
+.editing-area {
+  width: 100%;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.surface-fit {
+  position: absolute;
+  inset: 0.7rem 3.8%;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.surface {
+  position: relative;
+  box-shadow:
+    0 6px 22px #24395212,
+    0 0 0 1px #182e4d10;
+  touch-action: none;
+  background: repeating-conic-gradient(#e6ebf2 0% 25%, #fff 0 50%) 0/16px 16px;
+  user-select: none;
+}
+.surface > canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: block;
+}
+.surface.drawing {
+  cursor: crosshair;
+}
+.surface.placing {
+  cursor: move;
+}
+.surface.placing:before,
+.surface.placing:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: -4px;
+  z-index: 2;
+  background:
+    linear-gradient(#dcefff 0 0) left top/7px 7px no-repeat,
+    linear-gradient(#dcefff 0 0) right top/7px 7px no-repeat;
+}
+.surface.placing:after {
+  transform: rotate(180deg);
+}
+.surface.panning {
+  cursor: grab;
+}
+.surface.panning:active {
+  cursor: grabbing;
+}
+.trace {
+  opacity: 0.6;
+}
+.brush-tip {
+  position: absolute;
+  top: var(--cy, 50%);
+  left: var(--cx, 50%);
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  border: 1.4px solid white;
+  box-shadow:
+    inset 0 0 0 1px #1a2430,
+    0 0 0 1px #1a2430;
+  pointer-events: none;
+  border-radius: 50%;
+  display: none;
+}
+.drawing:hover .brush-tip {
+  display: block;
+}
+.loupe {
+  position: absolute;
+  pointer-events: none;
+  right: 1.45rem;
+  top: 0.7rem;
+  width: 8.6rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #0b151c;
+  border: 2px solid #8dacc6;
+  box-shadow:
+    0 5px 14px #000a,
+    0 0 0 5px #0c151eef;
+  opacity: 0;
+  transition: opacity 0.14s;
+}
+.editing-area:has(.drawing:hover) .loupe {
+  opacity: 1;
+}
+.loupe canvas {
+  width: 100%;
+  height: 100%;
+}
+.loupe span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #07101abb;
+  color: white;
+  text-align: center;
+  font-size: 0.8rem;
+  padding: 0.24rem;
+}
+.loupe:before {
+  content: '';
+  width: 0.62rem;
+  aspect-ratio: 1;
+  border: 1px solid #e7effa;
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px #1b2e3e;
+}
+.stage-controls {
+  margin: 0.9rem 0 1.25rem;
+  flex: none;
+  padding: 0.3rem 0.67rem;
+  border-radius: 2.5rem;
+  gap: 0.18rem;
+}
+.stage-controls > .btn {
+  border-radius: 1.3rem;
+}
+.stage-controls .vr {
+  height: 1.15rem;
+}
+.stage-controls > button:not(.btn) {
+  width: 3.6rem;
+  font-size: 0.9rem;
+}
+.edit-inspector {
+  padding: 1.44rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.08rem;
+  border-radius: 1.9rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-size: 0.92rem;
+}
+.edit-inspector > * {
+  flex-shrink: 0;
+}
+.edit-inspector h3 {
+  font-size: 1.04rem;
+  letter-spacing: 0.025em;
+}
+.fit-options .btn {
+  flex: 1;
+  min-width: 0;
+  border-radius: 0.72rem;
+}
+.edit-inspector hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.edit-inspector .hint,
+.link-note {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.edit-inspector .hint.warn {
+  color: #a55420;
+}
+.link-note {
+  line-height: 1.7;
+}
+.link-note button {
+  width: 100%;
+  margin-top: 0.42rem;
+}
+.edit-inspector p {
+  margin: 0.2rem 0;
+  font-size: 0.88rem;
+}
+.control {
+  display: grid;
+  gap: 0.6rem;
+}
+.control output {
+  border: 1px solid var(--line);
+  padding: 0.09rem 0.51rem;
+  border-radius: 0.56rem;
+  min-width: 3.5rem;
+  text-align: center;
+  background: var(--field);
+  font-size: 0.81rem;
+}
+.control input {
+  width: 100%;
+  height: 4px;
+  margin: 0.24rem 0;
+}
+.edit-inspector input {
+  accent-color: var(--blue);
+}
+.edit-inspector .tick {
+  cursor: pointer;
+}
+.edit-inspector .tick input {
+  width: 1.17rem;
+  height: 1.17rem;
+  cursor: pointer;
+}
+.edit-inspector input[type='color'] {
+  width: 2.35rem !important;
+  height: 1.86rem !important;
+  padding: 0 0.2rem !important;
+  cursor: pointer;
+}
+.edit-inspector .select {
+  max-width: 61%;
+}
+.edit-inspector .mask-head h3 {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.edit-inspector .mask-head .select {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: min(61%, 11.5rem);
+  overflow: hidden;
+}
+.edit-inspector .mask-head .select select {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.edit-inspector .mask-actions {
+  gap: 0.5rem;
+}
+.edit-inspector .mask-actions .btn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.mask-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.72rem;
+}
+.mask-pair figure {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: #000;
+}
+.mask-pair figure:first-child {
+  background: repeating-conic-gradient(#e6ebf2 0% 25%, #fff 0 50%) 0/12px 12px;
+}
+.mask-pair canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.mask-pair figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.34rem;
+  background: #07101ac7;
+  font-size: 0.77rem;
+  text-align: center;
+  color: #fff;
+}
+.candidates {
+  display: flex;
+  gap: 0.7rem;
+  overflow: auto;
+  padding: 0.25rem;
+}
+.candidates button {
+  flex-shrink: 0;
+  width: 4.35rem;
+  aspect-ratio: 1;
+  border-radius: 0.74rem;
+  overflow: hidden;
+  position: relative;
+}
+.candidates [aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--ice);
+}
+.candidates svg {
+  position: absolute;
+  right: 0.28rem;
+  top: 0.28rem;
+  border-radius: 100%;
+  background: var(--ice);
+  color: #fff;
+  padding: 0.1rem;
+}
+.room-base {
+  flex: none;
+  padding-top: 1.34rem;
+  gap: 1.1rem;
+}
+.room-base > .btn {
+  min-width: 8.27rem;
+  height: 2.94rem;
+  border-radius: 1.1rem;
+}
+.board-strip {
+  display: flex;
+  gap: 0.8rem;
+  max-width: 74%;
+}
+.board-strip button {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: clamp(9.5rem, 11vw, 13.5rem);
+  padding: 0.54rem 0.83rem;
+  border-radius: 0.98rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 0.9rem;
+  text-align: left;
+}
+.board-strip button[aria-pressed='true'] {
+  border-color: #8dbafb;
+  background: var(--tint);
+  box-shadow: none;
+}
+.board-strip button small {
+  display: block;
+  font-size: 0.83rem;
+}
+.board-strip .mini {
+  width: 3.95rem;
+  height: 3.35rem;
+  display: grid;
+  place-items: center;
+}
+.editor-room .notice {
+  position: absolute;
+  top: 5rem;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  margin: 0;
+}
+@media (max-width: 1070px) {
+  .edit-body {
+    grid-template-columns: minmax(0, 1fr) 286px;
+    gap: 0.8rem;
+  }
+  .board-strip button {
+    width: auto;
+    padding: 0.38rem 0.6rem;
+  }
+  .room-base {
+    gap: 0.6rem;
+  }
+  .room-base > .btn {
+    min-width: auto;
+  }
+  .board-strip .mini {
+    width: 2.5rem;
+    height: 2.6rem;
+  }
+  .edit-tabs .btn {
+    min-width: auto;
+  }
+  .edit-inspector {
+    padding: 1.3rem;
+  }
+}
+@media (max-width: 900px) {
+  .board-strip button {
+    flex-direction: column;
+    gap: 0.28rem;
+    width: 6rem;
+    text-align: center;
+  }
+  .board-strip button small {
+    display: none;
+  }
+  .dialog.editor-room {
+    width: 98vw;
+    max-width: 98vw;
+    padding: 0 1rem 1rem;
+  }
+}
+@media (max-width: 720px) {
+  .dialog.editor-room {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    padding: 0 0.75rem 0.75rem;
+  }
+  .editor-room > header {
+    height: 3.7rem;
+  }
+  .editor-room > header h2 {
+    font-size: 1rem;
+  }
+  .edit-tabs {
+    position: static;
+    transform: none;
+    align-self: center;
+    margin-bottom: 0.74rem;
+  }
+  .edit-tabs .btn {
+    padding: 0 0.65rem;
+    font-size: 0.9rem;
+    gap: 0.28rem;
+  }
+  .edit-tabs .btn svg {
+    width: 1.15rem;
+  }
+  .edit-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+  .edit-inspector {
+    gap: 0.9rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: 1.25rem;
+  }
+  .topline {
+    padding: 0.25rem 0.78rem;
+  }
+  .topline .btn,
+  .stage-controls .btn {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+  .surface-fit {
+    inset: 0.42rem 4%;
+  }
+  .stage-controls {
+    margin: 0.57rem 0;
+    padding: 0.26rem 0.47rem;
+  }
+  .stage-controls .vr {
+    margin: 0 0.25rem;
+  }
+  .stage-controls .btn:not(.icon) {
+    width: auto;
+  }
+  .loupe {
+    width: 5.4rem;
+    right: 0.75rem;
+  }
+  .room-base {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.51rem;
+    padding-top: 0.65rem;
+  }
+  .board-strip {
+    max-width: 100%;
+    width: 100%;
+    gap: 0.36rem;
+  }
+  .board-strip button {
+    flex: 1;
+    width: auto;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.23rem;
+    padding: 0.39rem 0.21rem;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  .board-strip button > span {
+    font-size: 0;
+  }
+  .board-strip button small {
+    display: block;
+    font-size: 0.84rem;
+  }
+  .board-strip .mini {
+    width: 2.36rem;
+    height: 2.2rem;
+  }
+  .room-base > .btn {
+    height: 2.45rem;
+    font-size: 0.91rem;
+  }
+  .editor-room .notice {
+    width: max-content;
+    max-width: 90vw;
+    top: 4rem;
+  }
+}
+.board-strip .mini {
+  display: block;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.board-strip .mini canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
+.edit-inspector .tick input {
+  appearance: none;
+  flex: none;
+  background: #fff;
+  border: 1px solid #aabacf;
+  border-radius: 0.3rem;
+  display: grid;
+  place-items: center;
+}
+.edit-inspector .tick input:checked {
+  background: var(--blue);
+}
+.edit-inspector .tick input:checked:before {
+  content: '';
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-8%) rotate(45deg);
+  width: 0.32rem;
+  height: 0.63rem;
+}
+.edit-inspector .control input {
+  appearance: none;
+  background: #d9e2eb;
+  border-radius: 3px;
+  border: 0;
+}
+.edit-inspector .control input::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.94rem;
+  height: 0.94rem;
+  border-radius: 1rem;
+  background: var(--blue);
+  box-shadow: 0 1px 3px #223b5e12;
+}

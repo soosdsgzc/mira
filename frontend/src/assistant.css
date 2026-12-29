@@ -1,0 +1,490 @@
+.studio-mark {
+  display: block;
+  width: 34px;
+  height: auto;
+  flex-shrink: 0;
+}
+.brand .studio-mark {
+  width: 2rem;
+  height: auto;
+}
+.brief-grid::before,
+.brief-grid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-size: var(--pitch) var(--pitch);
+  background-position: center top;
+}
+.brief-grid::before {
+  background-image: radial-gradient(circle, #b0c7e9 0.85px, transparent 1.55px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brief-grid::after {
+    background-image: radial-gradient(circle, #508af6 1.95px, transparent 2.7px);
+    /* Only the mask follows the pointer. Both dot layers stay on the same grid. */
+    --radius: 100px;
+    mask-image: radial-gradient(circle closest-side, #000, #0007 55%, transparent);
+    mask-size: calc(2 * var(--radius)) calc(2 * var(--radius));
+    mask-repeat: no-repeat;
+    mask-position: calc(var(--dot-x, 0px) - var(--radius)) calc(var(--dot-y, 0px) - var(--radius));
+    opacity: var(--dot-active, 0);
+    transition:
+      opacity 0.24s ease-out,
+      mask-position 0.09s ease-out;
+  }
+}
+.brief-shell {
+  position: relative;
+  width: min(810px, 92%);
+  padding: 1.3px;
+  border-radius: 25px;
+  background: linear-gradient(122deg, #b3ddff, #a3c9ff 19%, #d6dcf3 52%, #c7beff 91%, #bdceff);
+  box-shadow:
+    0 12px 42px #324fbe10,
+    0 3px 8px #213c790a;
+  transition: box-shadow 0.22s;
+}
+.brief-shell:focus-within {
+  box-shadow:
+    0 12px 48px #3a56cd1a,
+    0 0 0 4px #849aff15;
+  background: linear-gradient(122deg, #57b8fa, #578efe, #af98f9);
+}
+.brief-field {
+  background: white;
+  padding: 21px 16px 15px;
+  border-radius: 24px;
+}
+.brief-input {
+  display: flex;
+  gap: 16px;
+  padding: 0 6px;
+  align-items: flex-start;
+}
+.brief-input textarea {
+  field-sizing: content;
+  min-height: 3lh;
+  max-height: 6lh;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  flex: 1;
+  min-width: 0;
+  user-select: text;
+  box-shadow: none;
+  background: none;
+  border: 0;
+  outline: none;
+  resize: none;
+  color: var(--ink);
+}
+.brief-input textarea::placeholder {
+  color: #778599;
+}
+.brief-thumb {
+  position: relative;
+}
+.brief-thumb img {
+  height: 66px;
+  width: 66px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.brief-thumb button {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  padding: 3px;
+  border-radius: 50%;
+  color: white;
+  background: #2a3651;
+}
+.brief-controls,
+.brief-note,
+.brief-menu .menu-head,
+.brief-controls label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.brief-note {
+  margin-top: 13px;
+  color: var(--ice);
+  gap: 4px;
+}
+.brief-controls {
+  margin-top: 15px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #36415a;
+}
+.brief-controls button,
+.brief-controls label {
+  height: 37px;
+  border-radius: 12px;
+  background: #f4f6f9;
+  gap: 6px;
+  padding: 0 12px;
+  justify-content: center;
+}
+.brief-controls button:hover:not(:disabled),
+.brief-controls label:hover,
+.brief-controls .brief-look[aria-expanded='true'] {
+  background: #e9f1ff;
+  color: #235cd2;
+}
+.brief-controls label {
+  position: relative;
+  padding: 0;
+}
+.brief-controls label svg {
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+}
+.brief-controls label svg:first-child {
+  left: 11px;
+}
+.brief-controls select {
+  appearance: none;
+  box-shadow: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  height: 100%;
+  padding: 0 26px 0 34px;
+  text-align: center;
+  color: inherit;
+  font: inherit;
+}
+.brief-controls .grow {
+  flex: 1;
+}
+.brief-controls button.brief-go {
+  height: 42px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 560;
+  background: linear-gradient(115deg, #2775f8, #4358eb);
+  color: #fff;
+  padding: 0 15px 0 18px;
+  box-shadow: 0 4px 9px #3053ee21;
+}
+.brief-controls button.brief-go:hover:not(:disabled) {
+  background: #295de2;
+  color: white;
+}
+.brief-swatch {
+  position: relative;
+  flex: none;
+  width: 25px;
+  height: 22px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.brief-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  background: #fff;
+  z-index: 2;
+  min-width: 0;
+  width: min(500px, 100%);
+  border: 1px solid #e0e7f2;
+  padding: 9px;
+  max-height: 50dvh;
+  overflow: auto;
+  border-radius: 18px;
+  box-shadow:
+    0 14px 44px #21336621,
+    0 1px 5px #2030470a;
+}
+.brief-menu .menu-head {
+  padding: 4px 8px 8px;
+}
+.brief-menu .menu-head button {
+  margin-left: auto;
+  padding: 4px;
+}
+.brief-menu [role='option'] {
+  gap: 12px;
+  text-align: left;
+  padding: 8px;
+  width: 100%;
+  border-radius: 10px;
+}
+.brief-menu b {
+  white-space: nowrap;
+  font-weight: 550;
+}
+.brief-menu small {
+  color: #66738a;
+  text-align: left;
+  min-width: 0;
+}
+.brief-menu .brief-swatch {
+  width: 43px;
+  height: 34px;
+}
+.brief-menu button.highlight {
+  background: #edf4ff;
+  color: #295cca;
+}
+.brief-shell::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background:
+    radial-gradient(ellipse 150px 95% at var(--at, 50%) 8%, #489aff, transparent),
+    radial-gradient(
+      ellipse 200px 95% at calc(100% - var(--at, 50%)) 95%,
+      var(--accent, #9878ff),
+      transparent
+    );
+}
+.brief-field {
+  position: relative;
+}
+.brief-shell:hover::before,
+.brief-shell:focus-within::before {
+  opacity: 1;
+}
+.brief-count {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #6c7890;
+}
+.brief-drop {
+  position: absolute;
+  inset: 6px;
+  z-index: 1;
+  background: #edf6fffa;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: #195bbc;
+  border: 2px dashed #75a9ff;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 550;
+}
+.hs-over .brief-shell {
+  background: #3574f5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brief-shell {
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
+  }
+  .brief-shell:focus-within {
+    transform: translateY(-2px);
+  }
+  .brief-shell:focus-within,
+  .hs-over .brief-shell {
+    background: linear-gradient(100deg, #71cafe, #6f91ff, var(--accent, #ab8efa), #70c2ff, #6f91ff);
+    background-size: 225% 100%;
+    animation: stream 6s ease-in-out infinite alternate;
+  }
+  .brief-thumb,
+  .brief-swatch,
+  .brief-menu,
+  .brief-drop {
+    animation: appear 0.22s ease-out;
+  }
+  .brief-go:hover svg {
+    transform: translateY(-2px);
+  }
+  .brief-go svg {
+    transition: transform 0.2s;
+  }
+  .hs-over .brief-shell {
+    transform: scale(1.018);
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  @keyframes stream {
+    to {
+      background-position: 100% 50%;
+    }
+  }
+}
+@container (max-width:660px) {
+  .brief-count {
+    display: none;
+  }
+}
+.assistant-dock.glass {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(white, white) padding-box,
+    linear-gradient(115deg, #a2d4ff, #d0dbf2, #b5b0fa) border-box;
+  box-shadow:
+    0 12px 36px #213b7414,
+    0 3px 8px #44558009;
+}
+.assistant-dock.glass:focus-within {
+  box-shadow:
+    0 0 0 3px #4874f211,
+    0 14px 38px #305aa41a;
+}
+.assistant-dock .studio-mark {
+  width: 2.1rem;
+}
+.assistant-dock .generate,
+.thread .btn.primary {
+  background: linear-gradient(120deg, #2970f5, #4659ea);
+  color: white;
+  border: 0;
+}
+.thread .studio-mark {
+  width: 1.6rem;
+}
+.thread .binding {
+  background: #f6f8fc;
+  border-radius: 1rem;
+  padding: 0.6rem 0.8rem;
+}
+.thread .binding .photo {
+  width: 2.9rem;
+  height: 3.25rem;
+}
+.thread .binding small,
+.thread .binding strong {
+  line-height: 1.55;
+}
+.thread .binding .btn {
+  color: #275bc0;
+}
+.thread .assistant-greeting {
+  display: grid;
+  gap: 0.52rem;
+  padding: 0.28rem 0.15rem;
+}
+.thread .assistant-greeting p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.thread .assistant-greeting small {
+  color: #366dbb;
+  gap: 0.33rem;
+}
+.thread .tone-heading {
+  justify-content: space-between;
+  margin-top: 0.45rem;
+}
+.tone-looks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.tone-looks button {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+.tone-looks button > span {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 0.94;
+  overflow: hidden;
+  border-radius: 0.85rem;
+  background: #f4f7fb;
+}
+.tone-looks span canvas.print {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.tone-looks button:is(:hover, :focus-visible) span {
+  outline: 2px solid #649aff;
+  outline-offset: 2px;
+}
+.thread .assistant-ideas {
+  display: grid;
+  gap: 0.18rem;
+  padding-top: 0.6rem;
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+.assistant-ideas button {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.67rem 0.65rem;
+  border-radius: 0.65rem;
+  font-size: 0.96rem;
+  color: #344967;
+}
+.assistant-ideas button:hover {
+  background: #f0f5ff;
+}
+.assistant-ideas button svg:first-child {
+  color: #4470d4;
+}
+.assistant-ideas button svg:last-child {
+  margin-left: auto;
+  color: #8494ad;
+}
+.thread .adjust {
+  background: #f3f7fe;
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+@media (max-width: 1140px) {
+  .assistant-dock .studio-mark {
+    display: none;
+  }
+}
+
+.brief[data-peek='true'] .brief-shell {
+  background: linear-gradient(115deg, #80bcff, #cedef9, var(--accent));
+}
+.brief[data-peek='true'] textarea::placeholder {
+  color: #40516e;
+}
+.brief[data-peek='true'] .brief-count {
+  color: var(--ice);
+}
+.look-action {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  background: #ffffffed;
+  color: #1e2f4b;
+  font-size: 12px;
+  font-weight: 560;
+  opacity: 0;
+  transform: translateY(3px);
+}
+.hs-tile:is(:hover, :focus-visible) .look-action {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .look-action {
+    transition:
+      opacity 0.2s,
+      transform 0.2s;
+  }
+}

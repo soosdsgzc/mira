@@ -1,0 +1,27 @@
+{
+  "version": "v1.0-demo",
+  "updated_at": "2026-12-23",
+  "note": "内置只读演示词库（V1 阶段 2-1）。命中强制拦截导出；正式商用前需由产品/法务确认词库范围并更新版本号。",
+  "terms": [
+    {"term": "最好", "category": "绝对化用语", "suggestion": "改为客观描述，如“较好”，或提供可验证依据"},
+    {"term": "最佳", "category": "绝对化用语", "suggestion": "改为客观描述，避免绝对化承诺"},
+    {"term": "最低价", "category": "绝对化用语", "suggestion": "改为具体价格或活动说明"},
+    {"term": "全网最低", "category": "绝对化用语", "suggestion": "删除“全网最低”，改为可核实的活动价说明"},
+    {"term": "第一品牌", "category": "绝对化用语", "suggestion": "删除排名承诺，改为品牌介绍"},
+    {"term": "唯一", "category": "绝对化用语", "suggestion": "改为客观差异点描述"},
+    {"term": "顶级", "category": "绝对化用语", "suggestion": "改为具体材质/工艺描述"},
+    {"term": "国家级", "category": "绝对化用语", "suggestion": "删除，除非能提供对应资质证明"},
+    {"term": "史无前例", "category": "绝对化用语", "suggestion": "改为客观活动说明"},
+    {"term": "绝无仅有", "category": "绝对化用语", "suggestion": "改为客观描述"},
+    {"term": "100%", "category": "绝对化用语", "suggestion": "改为具体检测数据或适用条件"},
+    {"term": "纯天然", "category": "绝对化用语", "suggestion": "改为成分表或可验证的原料说明"},
+    {"term": "无副作用", "category": "医疗/功效承诺", "suggestion": "删除功效承诺，改为合规的成分/使用说明"},
+    {"term": "根治", "category": "医疗/功效承诺", "suggestion": "删除疾病治疗承诺"},
+    {"term": "包治百病", "category": "医疗/功效承诺", "suggestion": "删除疾病治疗承诺"},
+    {"term": "神药", "category": "医疗/功效承诺", "suggestion": "删除夸大功效用语"},
+    {"term": "万能", "category": "绝对化用语", "suggestion": "改为具体适用场景"},
+    {"term": "永久有效", "category": "绝对化用语", "suggestion": "改为明确期限的活动说明"},
+    {"term": "零风险", "category": "绝对化用语", "suggestion": "改为具体保障条款说明"},
+    {"term": "特供", "category": "特殊渠道用语", "suggestion": "删除特供/专供类表述"}
+  ]
+}

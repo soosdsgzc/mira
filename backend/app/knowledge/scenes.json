@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "scenes": [
+    {
+      "id": "white-studio",
+      "name": "白底主图",
+      "category": "通用",
+      "description": "纯白无缝背景，柔和棚拍光与真实接触阴影，适合各平台主图。",
+      "scene_description": "纯白无缝背景，商品居中完整展示，柔和棚拍光与自然接触阴影，保持包装、颜色与标识不变。",
+      "accent": "#eef2f7"
+    },
+    {
+      "id": "warm-stone",
+      "name": "暖阳石台",
+      "category": "美妆个护",
+      "description": "浅米色石灰岩展台，午后暖阳与柔和树影。",
+      "scene_description": "浅米色石灰岩展台，午后暖阳从左上方洒下，背景有柔和的树影，保持商品包装清晰。",
+      "accent": "#efe2cf"
+    },
+    {
+      "id": "cool-float",
+      "name": "冷调悬浮",
+      "category": "数码电子",
+      "description": "冷灰蓝几何背景，商品悬浮轻投阴影。",
+      "scene_description": "冷灰蓝几何背景，商品轻盈悬浮在石板上方，侧光勾勒材质，保留细腻的接触阴影。",
+      "accent": "#dbe5ef"
+    },
+    {
+      "id": "water-blue",
+      "name": "水影蓝调",
+      "category": "美妆个护",
+      "description": "深蓝水面与银白水纹，清冷通透。",
+      "scene_description": "深蓝色水面，银白水纹，清冷通透的高级电商主图，柔和水面倒影，保持商品主体清晰。",
+      "accent": "#cfe0ef"
+    },
+    {
+      "id": "minimal-cream",
+      "name": "极简米白",
+      "category": "通用",
+      "description": "米白微纹理背景与柔和窗光，干净高级。",
+      "scene_description": "极简米白色微纹理背景，柔和窗光从侧上方照入，轻微自然投影，留白充足的高级电商主图质感。",
+      "accent": "#f1ece4"
+    },
+    {
+      "id": "premium-gray",
+      "name": "高级灰",
+      "category": "3C/家居",
+      "description": "中灰渐变棚拍背景，柔和轮廓光。",
+      "scene_description": "高级中灰色渐变摄影棚背景，柔和轮廓光，简洁台面，细腻自然阴影，商业产品摄影质感。",
+      "accent": "#dfe2e6"
+    },
+    {
+      "id": "ice-blue",
+      "name": "冰蓝通透",
+      "category": "美妆个护",
+      "description": "浅冰蓝山景与通透冰块，清澈折射光。",
+      "scene_description": "浅冰蓝山景与通透冰块，清澈水面映出柔和折射光，保留商品原有包装和材质。",
+      "accent": "#e0edf4"
+    },
+    {
+      "id": "natural-green",
+      "name": "自然绿植",
+      "category": "家居/食品",
+      "description": "浅色木台与柔和绿植光影，清新自然。",
+      "scene_description": "浅色原木台面，背景虚化的自然绿植与柔和晨光，清新通透，保持商品包装与标识清晰。",
+      "accent": "#e3eadf"
+    }
+  ]
+}

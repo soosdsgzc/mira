@@ -1,0 +1,41 @@
+{
+  "name": "ai-studio",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:cloud": "STUDIO_CLOUD=1 vite",
+    "preview": "vite preview",
+    "demo": "node examples/loft/build.mjs && node examples/loft/publish.mjs",
+    "build": "tsc --noEmit && vite build",
+    "desktop": "bash desktop.sh",
+    "desktop:cloud": "STUDIO_MODE=cloud bash desktop.sh",
+    "pretest": "cd .. && backend/.venv/bin/python -m pytest -q scripts/test_layout_bridge.py",
+    "test": "vitest",
+    "lint": "eslint src vite.config.ts"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lucide-react": "1.96.0",
+    "zod": "4.6.7",
+    "@tauri-apps/api": "2.13.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "8.4.5",
+    "vitest": "5.1.2",
+    "eslint": "10.17.0",
+    "typescript-eslint": "8.77.0",
+    "@types/node": "26.6.12",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "6.4.0",
+    "@tauri-apps/cli": "2.13.1",
+    "@tailwindcss/vite": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "@testing-library/react": "16.3.3",
+    "jsdom": "31.3.0"
+  }
+}

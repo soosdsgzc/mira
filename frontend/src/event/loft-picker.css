@@ -1,0 +1,385 @@
+/* Scoped to the activity studio's loft picker dialog only. */
+dialog.loft-pick {
+  width: min(880px, calc(100vw - 40px));
+  max-height: calc(100dvh - 36px);
+  padding: 0;
+}
+dialog.loft-pick[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.loft-pick .dlgTop {
+  position: static;
+  flex: none;
+  padding: 14px 20px 12px;
+  gap: 10px;
+}
+.loft-pick .dlgTop h2 {
+  font-size: 17px;
+}
+.loft-pick .dlgTop p {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.loft-pick .dlgContent {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.loft-pick .dlgFoot {
+  position: static;
+  flex: none;
+  display: block;
+  padding: 10px 20px;
+  border-top: 1px solid var(--line, #e3e9f2);
+}
+.loft-pick .dlgFoot .button {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 12.5px;
+}
+.loft-pick .dlgFoot .button.primary {
+  min-width: 132px;
+}
+.loft-pick .dlgFoot .button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.loft-pick .msg {
+  margin: 0;
+}
+.loft-top {
+  display: flex;
+  align-items: center;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.loft-current {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  color: #5c718a;
+}
+.loft-current small {
+  font-size: 12px;
+  color: #2f4865;
+  font-weight: 560;
+  overflow-wrap: anywhere;
+}
+.loft-label {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6a7e96;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.loft-kits {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.loft-kit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid #dbe5f0;
+  background: #fbfdff;
+  color: #38506d;
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+  max-width: 100%;
+  box-shadow: 0 1px 1px #203c5810;
+}
+.loft-kit svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: #5b8bd4;
+}
+.loft-kit[aria-pressed='true'] {
+  background: #edf5ff;
+  border-color: #8bb6fb;
+  color: #1c5fc7;
+  box-shadow: inset 0 0 0 1px #8bb6fb;
+}
+.loft-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #51698b;
+}
+.loft-version span {
+  white-space: nowrap;
+}
+.loft-version select {
+  width: auto;
+  min-width: 126px;
+  max-width: 186px;
+  height: 32px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.loft-loaded {
+  margin: 0;
+  font-size: 12px;
+  color: #456180;
+  background: #f4f9ff;
+  border: 1px solid #e0edfc;
+  border-radius: 8px;
+  padding: 5px 9px;
+  line-height: 1.5;
+}
+.loft-hint {
+  margin: 0;
+}
+.loft-row {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.loft-scope {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.loft-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.loft-segbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #dce6f1;
+  background: #fff;
+  color: #405874;
+  font-size: 12px;
+  font-weight: 520;
+  white-space: nowrap;
+}
+.loft-segbtn[aria-pressed='true'] {
+  background: #edf5ff;
+  color: #1b61cc;
+  border-color: #8cb7fb;
+  box-shadow: inset 0 0 0 1px #8cb7fb;
+}
+.loft-pages {
+  min-width: 0;
+}
+.loft-pages summary {
+  font-size: 12px;
+  color: #2767d4;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 4px 0;
+}
+.loft-pages[open] {
+  flex-basis: 100%;
+  order: 10;
+}
+.loft-page-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+  max-height: 112px;
+  overflow: auto;
+  padding: 1px;
+}
+.loft-page-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid #dce6f1;
+  background: #fff;
+  color: #4a607c;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.loft-page-list button[aria-pressed='true'] {
+  background: #edf5ff;
+  color: #1b61cc;
+  border-color: #8cb7fb;
+}
+.loft-page-list svg {
+  width: 11px;
+  height: 11px;
+}
+.loft-note {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: #70839a;
+  white-space: nowrap;
+}
+.loft-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+.loft-compare-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 22px;
+}
+.loft-compare-head h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #243b57;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.loft-focus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: #5c718a;
+  flex: none;
+}
+.loft-focus select {
+  width: auto;
+  max-width: 230px;
+  height: 30px;
+  padding: 3px 7px;
+  font-size: 12px;
+}
+.loft-pick .loft-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.loft-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.loft-pick .loft-pair .tileImg {
+  height: clamp(150px, calc(100dvh - 430px), 420px);
+  margin: 0;
+  border-radius: 10px;
+  background: #f1f5fa;
+}
+.loft-pick .loft-pair .tileImg canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.loft-pick .loft-pair .tileLabel {
+  margin: 0;
+  justify-content: center;
+  font-size: 12px;
+  color: #405874;
+  font-weight: 550;
+}
+.loft-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+.loft-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.45;
+}
+.loft-summary strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e3a5a;
+}
+.loft-summary small {
+  font-size: 11.5px;
+  color: #5c718a;
+  overflow-wrap: anywhere;
+}
+.loft-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 720px) {
+  dialog.loft-pick {
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+  .loft-pick .dlgTop {
+    padding: 10px 13px;
+  }
+  .loft-pick .dlgContent {
+    padding: 10px 13px;
+  }
+  .loft-pick .dlgFoot {
+    padding: 9px 13px;
+  }
+  .loft-pick .loft-pair {
+    grid-template-columns: 1fr;
+  }
+  .loft-pick .loft-pair .tileImg {
+    height: min(42dvh, 300px);
+  }
+  .loft-note {
+    margin-left: 0;
+    white-space: normal;
+  }
+  .loft-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .loft-actions {
+    justify-content: flex-end;
+  }
+  .loft-version select {
+    max-width: 150px;
+  }
+}
+@media (max-height: 620px) {
+  .loft-pick .loft-pair .tileImg {
+    height: 140px;
+  }
+}
