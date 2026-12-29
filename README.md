@@ -6,7 +6,8 @@
 
 **20 款商品，40 张成片。只改了一罐面霜的阴影，要重发几张？**
 
-<img src="docs/stack.svg" width="510" alt="React 19 · Vite 8 · FastAPI · Tauri 2 · 1842 tests">
+<img src="docs/stack.svg" width="510" alt="React 19 · Vite 8 · FastAPI · Tauri 2 · 1842 tests"><br>
+<sub>项目更新于 2026-12-29 20:16（北京时间）</sub>
 
 **[打开实景摄影棚 ↗](https://soosdsgzc.github.io/mira/)** · [离线试摆 ZIP](https://github.com/soosdsgzc/mira/releases/download/v0.7.0/MIRA-0.7.0-offline.zip) · [产品复盘](https://github.com/soosdsgzc/soosdsgzc/blob/main/projects/mira.md)<br>
 [工作流程](#工作流程) · [技术实现](#技术实现) · [快速开始](#快速开始) · [验收记录](docs/verification.md)
